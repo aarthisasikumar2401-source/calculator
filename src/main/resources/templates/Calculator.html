@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Calculator</title>
+
+    <style>
+        body {
+            background: #121212;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .calculator {
+            width: 340px;
+            margin: 30px auto;
+            background: #1e1e1e;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        input {
+            width: 100%;
+            height: 60px;
+            font-size: 26px;
+            background: black;
+            color: white;
+            border: none;
+            padding: 10px;
+            text-align: right;
+            border-radius: 6px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        button {
+            height: 55px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            background: #333;
+            color: white;
+            cursor: pointer;
+        }
+
+        button.operator {
+            background: #ff9500;
+        }
+
+        button.equal {
+            background: #34c759;
+            grid-column: span 2;
+        }
+
+        button.clear {
+            background: #ff3b30;
+            grid-column: span 2;
+        }
+
+        .history {
+            margin-top: 20px;
+            background: #111;
+            padding: 10px;
+            height: 150px;
+            overflow-y: auto;
+            font-size: 14px;
+            border-radius: 6px;
+        }
+
+        .history div {
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <!-- DISPLAY -->
+    <form action="/calculate" method="post">
+        <input type="text" name="expression" th:value="${expression}" readonly>
+
+        <!-- BUTTONS -->
+        <div class="buttons">
+
+            <button type="submit" name="btn" value="C" class="clear">C</button>
+            <button type="submit" name="btn" value="(">(</button>
+            <button type="submit" name="btn" value=")">)</button>
+
+            <button type="submit" name="btn" value="/">÷</button>
+
+            <button type="submit" name="btn" value="7">7</button>
+            <button type="submit" name="btn" value="8">8</button>
+            <button type="submit" name="btn" value="9">9</button>
+            <button type="submit" name="btn" value="*">×</button>
+
+            <button type="submit" name="btn" value="4">4</button>
+            <button type="submit" name="btn" value="5">5</button>
+            <button type="submit" name="btn" value="6">6</button>
+            <button type="submit" name="btn" value="-">−</button>
+
+            <button type="submit" name="btn" value="1">1</button>
+            <button type="submit" name="btn" value="2">2</button>
+            <button type="submit" name="btn" value="3">3</button>
+            <button type="submit" name="btn" value="+">+</button>
+
+            <button type="submit" name="btn" value="0">0</button>
+            <button type="submit" name="btn" value=".">.</button>
+            <button type="submit" name="btn" value="%">%</button>
+
+            <button type="submit" name="btn" value="=" class="equal">=</button>
+
+            <button type="submit" name="btn" value="sqrt(">√</button>
+            <button type="submit" name="btn" value="pow(">xʸ</button>
+            <button type="submit" name="btn" value="log(">log</button>
+            <button type="submit" name="btn" value="ln(">ln</button>
+
+        </div>
+    </form>
+
+    <!-- HISTORY -->
+    <div class="history">
+        <div th:each="h : ${history}">
+            <span th:text="${h.expression}"></span>
+            =
+            <span th:text="${h.result}"></span>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
